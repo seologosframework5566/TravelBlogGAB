@@ -55,3 +55,27 @@
             <span class="card-badge">Asia</span>
           </div>
           <div class="card-body">
+<script src="assets/js/script.js"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById('mobileMenuBtn');
+      var menu = document.getElementById('navLinks');
+      if (!btn || !menu) return;
+      function setMenu(open) {
+        menu.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.textContent = open ? '✕' : '☰';
+      }
+      setMenu(false);
+      window.addEventListener('pageshow', function () { setMenu(false); });
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        setMenu(!menu.classList.contains('open'));
+      });
+      menu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setMenu(false); });
+      });
+    })();
+  </script>
+</body>
