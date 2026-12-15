@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Wanderlust Travel Blog</title>
+  <meta name="description" content="Learn about Wanderlust's mission, vision for thoughtful travel, and how to connect with our editorial team." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">Wanderlust<span>.</span></a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="guides.html">Travel Guides</a></li>
+          <li><a href="stories.html">Travel Stories</a></li>
+          <li><a href="about.html" class="active">About Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container">
+      <span class="tag">Our Story</span>
+      <h1>About Wanderlust</h1>
+      <p>Inspiring curious travelers to explore the world with openness, care for local communities, and confidence in every step of the journey.</p>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <article class="guide-block" style="margin-bottom: 0;">
+          <span class="tag tag-terracotta">Our Mission</span>
+          <h2>Practical Guidance Meets Authentic Storytelling</h2>
+          <p class="card-text" style="margin-top: 1rem;">Wanderlust exists to bridge the gap between inspiring travel writing and reliable trip planning. Every guide and story is built to help readers understand places deeply—how people live, how seasons shape the landscape, and how to move smoothly from arrival to departure.</p>
+        </article>
+
+        <article class="guide-block" style="margin-bottom: 0;">
+          <span class="tag">Our Vision</span>
+          <h2>A More Thoughtful Way to See the World</h2>
+          <p class="card-text" style="margin-top: 1rem;">We envision travel that lingers long after you unpack: slower itineraries, support for local guides and family-run eateries, respect for natural habitats, and curiosity that turns strangers into lasting memories.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section & Social Media -->
+  <section class="section section-sand" id="contact">
+    <div class="container">
+      <div class="grid-2">
+        <div class="guide-block" style="margin-bottom: 0;">
+          <span class="tag tag-terracotta">Get in Touch</span>
+          <h2>Contact the Editorial Team</h2>
+          <p class="card-text" style="margin-top: 0.75rem;">Have a destination question, story pitch, or feedback on one of our guides? Send us a note below.</p>
+
+          <form id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="contactName">Your Name</label>
+              <input type="text" id="contactName" class="form-input" placeholder="Maya Santos" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" class="form-input" placeholder="maya@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" class="form-textarea" placeholder="Tell us what destination or trip you are planning..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <p class="form-feedback" id="contactFeedback" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="guide-block" style="margin-bottom: 0;">
+          <span class="tag">Connect With Us</span>
+          <h2>Follow Wanderlust Online</h2>
+          <p class="card-text" style="margin-top: 0.75rem;">Join our community across social channels for seasonal photo journals, route notes, and weekly travel dispatches.</p>
+
+          <ul class="checklist" style="grid-template-columns: 1fr;">
+            <li><strong>Instagram:</strong> <span><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="read-link">@wanderlustjournal →</a></span></li>
+            <li><strong>YouTube:</strong> <span><a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="read-link">Wanderlust Field Films →</a></span></li>
+            <li><strong>Pinterest:</strong> <span><a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" class="read-link">Wanderlust Boards & Routes →</a></span></li>
+            <li><strong>Editorial Desk:</strong> <span>hello@wanderlustjournal.example</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-brand">Wanderlust<span>.</span></a>
+          <p>An independent travel journal dedicated to meaningful journeys, practical planning guides, and respectful cultural exploration.</p>
+          <div class="social-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YT</a>
+            <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">PI</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="guides.html">Travel Guides</a></li>
+            <li><a href="stories.html">Travel Stories</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Top Destinations</h4>
+          <ul>
+            <li><a href="destinations.html#japan">Japan</a></li>
+            <li><a href="destinations.html#philippines">Philippines</a></li>
+            <li><a href="destinations.html#switzerland">Switzerland</a></li>
+            <li><a href="destinations.html#italy">Italy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="about.html">Our Story & Mission</a></li>
+            <li><a href="about.html#contact">Contact Editorial Team</a></li>
+            <li><a href="guides.html#first-time">First-Time Tips</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Wanderlust Travel Journal. All rights reserved.</span>
+        <span>Crafted for explorers everywhere.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+  <script src="assets/js/script.js"></script>
