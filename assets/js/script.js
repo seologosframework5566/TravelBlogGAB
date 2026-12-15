@@ -1,24 +1,22 @@
 /* ==========================================================================
-   WANDERLUST TRAVEL BLOG - MAIN JAVASCRIPT
+   GAB TRAVELS - MAIN JAVASCRIPT
    Handles Mobile Menu, Destination Filters, Story Reader Modal & Forms
    ========================================================================== */
 
-document.addEventListener('DOMContentLoaded', () => {
-  /* ------------------------------------------------------------------------
-     1. MOBILE NAVIGATION TOGGLE
-     ------------------------------------------------------------------------ */
+function initSite() {
+  /* 1. MOBILE NAVIGATION TOGGLE */
   const mobileBtn = document.getElementById('mobileMenuBtn');
   const navLinks = document.getElementById('navLinks');
 
   if (mobileBtn && navLinks) {
-    mobileBtn.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-      const isOpen = navLinks.classList.contains('open');
-      mobileBtn.setAttribute('aria-expanded', isOpen);
+    mobileBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const isOpen = navLinks.classList.toggle('open');
+      mobileBtn.setAttribute('aria-expanded', String(isOpen));
       mobileBtn.textContent = isOpen ? '✕' : '☰';
     });
 
-    // Close mobile menu when a link is clicked
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('open');
@@ -26,13 +24,18 @@ document.addEventListener('DOMContentLoaded', () => {
         mobileBtn.textContent = '☰';
       });
     });
+
+    document.addEventListener('click', (e) => {
+      if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !mobileBtn.contains(e.target)) {
+        navLinks.classList.remove('open');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+        mobileBtn.textContent = '☰';
+      }
+    });
   }
 
-  /* ------------------------------------------------------------------------
-     2. BACK TO TOP BUTTON
-     ------------------------------------------------------------------------ */
+  /* 2. BACK TO TOP BUTTON */
   const backToTopBtn = document.getElementById('backToTop');
-
   if (backToTopBtn) {
     window.addEventListener('scroll', () => {
       if (window.scrollY > 350) {
@@ -47,36 +50,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ------------------------------------------------------------------------
-     3. DESTINATION REGION FILTER (DESTINATIONS PAGE)
-     ------------------------------------------------------------------------ */
+  /* 3. DESTINATION REGION FILTER */
   const filterBtns = document.querySelectorAll('.filter-btn');
   const destinationCards = document.querySelectorAll('.destination-card');
 
   if (filterBtns.length > 0 && destinationCards.length > 0) {
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        // Update active button state
         filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-
         const selectedRegion = btn.getAttribute('data-filter');
 
         destinationCards.forEach(card => {
           const cardRegion = card.getAttribute('data-region');
-          if (selectedRegion === 'all' || cardRegion === selectedRegion) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
+          card.style.display = (selectedRegion === 'all' || cardRegion === selectedRegion) ? 'flex' : 'none';
         });
       });
     });
   }
 
-  /* ------------------------------------------------------------------------
-     4. TRAVEL STORIES FULL ARTICLE MODAL (STORIES PAGE)
-     ------------------------------------------------------------------------ */
+  /* 4. TRAVEL STORIES FULL ARTICLE MODAL */
   const storyArticles = {
     kyoto: {
       tag: 'Japan • 6 Min Read',
@@ -170,21 +163,16 @@ document.addEventListener('DOMContentLoaded', () => {
       storyModal.classList.remove('open');
       document.body.style.overflow = '';
     };
-
     modalCloseBtn.addEventListener('click', closeModal);
     storyModal.addEventListener('click', (e) => {
       if (e.target === storyModal) closeModal();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && storyModal.classList.contains('open')) {
-        closeModal();
-      }
+      if (e.key === 'Escape' && storyModal.classList.contains('open')) closeModal();
     });
   }
 
-  /* ------------------------------------------------------------------------
-     5. NEWSLETTER FORM VALIDATION (ALL PAGES)
-     ------------------------------------------------------------------------ */
+  /* 5. NEWSLETTER FORM VALIDATION */
   const newsletterForm = document.getElementById('newsletterForm');
   const newsletterEmail = document.getElementById('newsletterEmail');
   const newsletterFeedback = document.getElementById('newsletterFeedback');
@@ -207,9 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ------------------------------------------------------------------------
-     6. CONTACT FORM VALIDATION (ABOUT US PAGE)
-     ------------------------------------------------------------------------ */
+  /* 6. CONTACT FORM VALIDATION */
   const contactForm = document.getElementById('contactForm');
   const contactFeedback = document.getElementById('contactFeedback');
 
@@ -226,22 +212,26 @@ document.addEventListener('DOMContentLoaded', () => {
         contactFeedback.className = 'form-feedback error';
         return;
       }
-
       if (!emailPattern.test(email)) {
         contactFeedback.textContent = 'Please enter a valid email address.';
         contactFeedback.className = 'form-feedback error';
         return;
       }
-
       if (message.length < 10) {
         contactFeedback.textContent = 'Please write a short message (at least 10 characters).';
         contactFeedback.className = 'form-feedback error';
         return;
       }
 
-      contactFeedback.textContent = `Thank you, ${name}! Your message has been received by the Wanderlust editorial team.`;
+      contactFeedback.textContent = `Thank you, ${name}! Your message has been received by the Gab Travels editorial team.`;
       contactFeedback.className = 'form-feedback success';
       contactForm.reset();
     });
   }
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initSite);
+} else {
+  initSite();
+}
