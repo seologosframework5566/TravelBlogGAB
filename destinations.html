@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destinations | Wanderlust Travel Blog</title>
+  <meta name="description" content="Explore top destinations including Japan, Philippines, Switzerland, Italy, South Korea, and France on Wanderlust." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">Wanderlust<span>.</span></a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="destinations.html" class="active">Destinations</a></li>
+          <li><a href="guides.html">Travel Guides</a></li>
+          <li><a href="stories.html">Travel Stories</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container">
+      <span class="tag">Curated World Map</span>
+      <h1>Explore Destinations</h1>
+      <p>Six remarkable countries across Asia and Europe—each offering distinct landscapes, rich culinary traditions, and unforgettable journeys.</p>
+    </div>
+  </section>
+
+  <!-- Destinations Grid & Filter -->
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar" role="group" aria-label="Filter destinations by region">
+        <button class="filter-btn active" data-filter="all">All Destinations (6)</button>
+        <button class="filter-btn" data-filter="asia">Asia (3)</button>
+        <button class="filter-btn" data-filter="europe">Europe (3)</button>
+      </div>
+
+      <div class="grid-3" id="destinationsGrid">
+        <!-- 1. Japan -->
+        <article class="card destination-card" id="japan" data-region="asia">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80" alt="Historic pagoda and spring blossoms in Kyoto, Japan" />
+            <span class="card-badge">Asia</span>
+          </div>
+          <div class="card-body">
+            <span class="card-meta">Kyoto • Tokyo • Hakone</span>
+            <h2 class="card-title">Japan</h2>
+            <p class="card-text">Experience serene Zen gardens, bamboo groves at dawn, volcanic hot springs, and precision bullet trains linking timeless heritage with vibrant city life.</p>
+            <div class="card-footer">
+              <a href="stories.html" class="read-link">Explore Japan →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Philippines -->
+        <article class="card destination-card" id="philippines" data-region="asia">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=900&q=80" alt="Clear turquoise lagoon and limestone formations in Palawan, Philippines" />
+            <span class="card-badge">Asia</span>
+          </div>
+          <div class="card-body">
+            <span class="card-meta">Palawan • Siargao • Bohol</span>
+            <h2 class="card-title">Philippines</h2>
+            <p class="card-text">Sail between dramatic limestone karsts, snorkel coral-fringed coves, surf island breaks, and unwind along white-sand beaches welcomed by warm local hospitality.</p>
+            <div class="card-footer">
+              <a href="stories.html" class="read-link">Explore Philippines →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Switzerland -->
+        <article class="card destination-card" id="switzerland" data-region="europe">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=900&q=80" alt="Snow-capped alpine peaks and green valley in Switzerland" />
+            <span class="card-badge">Europe</span>
+          </div>
+          <div class="card-body">
+            <span class="card-meta">Zermatt • Lucerne • Lauterbrunnen</span>
+            <h2 class="card-title">Switzerland</h2>
+            <p class="card-text">Ride scenic mountain railways past glacial lakes, cascading waterfalls, and picture-book alpine villages ideal for hiking, skiing, and slow scenic travel.</p>
+            <div class="card-footer">
+              <a href="stories.html" class="read-link">Explore Switzerland →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Italy -->
+        <article class="card destination-card" id="italy" data-region="europe">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=80" alt="Colorful coastal cliff town overlooking the sea in Italy" />
+            <span class="card-badge">Europe</span>
+          </div>
+          <div class="card-body">
+            <span class="card-meta">Amalfi Coast • Florence • Dolomites</span>
+            <h2 class="card-title">Italy</h2>
+            <p class="card-text">Savor handmade pasta, sun-drenched coastal trails, Renaissance art, and lively evening piazzas from northern mountain passes to southern seaside cliffs.</p>
+            <div class="card-footer">
+              <a href="stories.html" class="read-link">Explore Italy →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. South Korea -->
+        <article class="card destination-card" id="south-korea" data-region="asia">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=900&q=80" alt="Traditional curved rooftops and city skyline in Seoul, South Korea" />
+            <span class="card-badge">Asia</span>
+          </div>
+          <div class="card-body">
+            <span class="card-meta">Seoul • Gyeongju • Jeju Island</span>
+            <h2 class="card-title">South Korea</h2>
+            <p class="card-text">Wander royal palace courtyards and traditional hanok lanes by day, then taste bustling night markets, café culture, and volcanic coastal trails.</p>
+            <div class="card-footer">
+              <a href="stories.html" class="read-link">Explore South Korea →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. France -->
+        <article class="card destination-card" id="france" data-region="europe">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80" alt="Classic architecture and skyline in France at golden hour" />
+            <span class="card-badge">Europe</span>
+          </div>
+          <div class="card-body">
+            <span class="card-meta">Paris • Provence • Annecy</span>
+            <h2 class="card-title">France</h2>
+            <p class="card-text">Stroll tree-lined avenues and neighborhood bakeries in Paris, then head south for lavender fields, sunlit vineyards, and charming stone villages.</p>
+            <div class="card-footer">
+              <a href="stories.html" class="read-link">Explore France →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Planning Callout -->
+  <section class="section section-sand">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="tag tag-terracotta">Trip Preparation</span>
+        <h2>Need Practical Planning Advice?</h2>
+        <p>Check seasonal weather, rail and transit tips, packing essentials, and budget advice in our Travel Guides before booking your flights.</p>
+        <div style="margin-top: 1.5rem;">
+          <a href="guides.html" class="btn btn-primary">Open Travel Guides</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-brand">Wanderlust<span>.</span></a>
+          <p>An independent travel journal dedicated to meaningful journeys, practical planning guides, and respectful cultural exploration.</p>
+          <div class="social-links">
+            <a href="
