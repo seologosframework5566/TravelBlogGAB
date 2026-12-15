@@ -1,10 +1,9 @@
 /* ==========================================================================
-   WANDERLUST TRAVEL BLOG - MASTER STYLESHEET
+   GAB TRAVELS - MASTER STYLESHEET
    Editorial Magazine Aesthetic | Earth Tones, Pure White & Coastal Azure
    ========================================================================== */
 
 :root {
-  /* Color Palette */
   --bg-white: #FFFFFF;
   --bg-sand: #F8F6F2;
   --bg-sand-dark: #EFECE6;
@@ -17,11 +16,9 @@
   --accent-azure-light: #EBF4FF;
   --border-light: #E6E2DA;
 
-  /* Typography */
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Spacing & Layout */
   --container-max: 1200px;
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -31,9 +28,6 @@
   --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-/* ==========================================================================
-   1. RESET & BASE STYLES
-   ========================================================================== */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -92,7 +86,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   2. BUTTONS & TAGS
+   BUTTONS & TAGS
    ========================================================================== */
 .btn {
   display: inline-flex;
@@ -159,14 +153,13 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   3. HEADER & NAVIGATION
+   HEADER & NAVIGATION (FIXED FOR MOBILE TOUCH)
    ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 1000;
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
+  z-index: 1500;
+  background-color: #FFFFFF;
   border-bottom: 1px solid var(--border-light);
 }
 
@@ -174,18 +167,20 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 80px;
+  height: 76px;
+  position: relative;
 }
 
 .brand-logo {
   font-family: var(--font-serif);
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   font-weight: 700;
   color: var(--text-primary);
   letter-spacing: -0.02em;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.15rem;
+  z-index: 1502;
 }
 
 .brand-logo span {
@@ -203,7 +198,8 @@ h1, h2, h3, h4 {
   font-weight: 500;
   color: var(--text-secondary);
   position: relative;
-  padding: 0.25rem 0;
+  padding: 0.35rem 0;
+  display: block;
 }
 
 .nav-links a:hover,
@@ -230,15 +226,24 @@ h1, h2, h3, h4 {
 
 .mobile-menu-btn {
   display: none;
-  background: none;
-  border: none;
-  font-size: 1.65rem;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  background-color: var(--bg-sand);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  font-size: 1.5rem;
+  line-height: 1;
   color: var(--text-primary);
   cursor: pointer;
+  z-index: 1502;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* ==========================================================================
-   4. HERO & PAGE HEADERS
+   HERO & PAGE HEADERS
    ========================================================================== */
 .hero {
   position: relative;
@@ -279,14 +284,14 @@ h1, h2, h3, h4 {
 }
 
 .hero h1 {
-  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-size: clamp(2.4rem, 5vw, 4rem);
   color: #FFFFFF;
   margin-bottom: 1.25rem;
 }
 
 .hero p {
-  font-size: 1.15rem;
-  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.12rem;
+  color: rgba(255, 255, 255, 0.92);
   margin-bottom: 2.25rem;
   max-width: 580px;
 }
@@ -317,7 +322,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   5. SECTION HEADINGS & GRIDS
+   SECTION HEADINGS & GRIDS
    ========================================================================== */
 .section-header {
   display: flex;
@@ -357,7 +362,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   6. CARDS (DESTINATIONS & STORIES)
+   CARDS (DESTINATIONS & STORIES)
    ========================================================================== */
 .card {
   background-color: var(--bg-white);
@@ -453,7 +458,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   7. FILTER BAR (DESTINATIONS PAGE)
+   FILTER BAR & GUIDES
    ========================================================================== */
 .filter-bar {
   display: flex;
@@ -483,9 +488,6 @@ h1, h2, h3, h4 {
   border-color: var(--text-primary);
 }
 
-/* ==========================================================================
-   8. GUIDES & TABLES (TRAVEL GUIDES PAGE)
-   ========================================================================== */
 .guide-nav {
   display: flex;
   flex-wrap: wrap;
@@ -569,7 +571,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   9. STORY MODAL (FULL ARTICLE READER)
+   STORY MODAL
    ========================================================================== */
 .modal-overlay {
   position: fixed;
@@ -632,7 +634,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   10. NEWSLETTER & FORMS
+   NEWSLETTER & FORMS
    ========================================================================== */
 .newsletter-box {
   background-color: var(--bg-sand);
@@ -721,7 +723,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   11. FOOTER & BACK-TO-TOP BUTTON
+   FOOTER & BACK-TO-TOP BUTTON
    ========================================================================== */
 .site-footer {
   background-color: #1D2025;
@@ -832,7 +834,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   12. RESPONSIVE BREAKPOINTS
+   RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 992px) {
   .grid-3 {
@@ -845,26 +847,38 @@ h1, h2, h3, h4 {
 
 @media (max-width: 768px) {
   .mobile-menu-btn {
-    display: block;
+    display: inline-flex;
   }
 
   .nav-links {
-    position: absolute;
-    top: 80px;
+    position: fixed;
+    top: 76px;
     left: 0;
     right: 0;
-    background-color: var(--bg-white);
+    width: 100%;
+    background-color: #FFFFFF;
     flex-direction: column;
-    align-items: flex-start;
-    padding: 1.5rem 5%;
-    gap: 1.15rem;
+    align-items: stretch;
+    padding: 1rem 5% 1.5rem;
+    gap: 0.25rem;
     border-bottom: 1px solid var(--border-light);
-    box-shadow: var(--shadow-soft);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+    z-index: 1499;
     display: none;
   }
 
   .nav-links.open {
     display: flex;
+  }
+
+  .nav-links li {
+    width: 100%;
+  }
+
+  .nav-links a {
+    padding: 0.85rem 0.5rem;
+    font-size: 1.05rem;
+    border-bottom: 1px solid var(--bg-sand);
   }
 
   .grid-3,
