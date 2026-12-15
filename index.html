@@ -15,7 +15,7 @@
   <header class="site-header">
     <div class="container nav-container">
       <a href="index.html" class="brand-logo">Gab Travels<span>.</span></a>
-      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+     <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleGabMenu(event)">☰</button>
       <nav>
         <ul class="nav-links" id="navLinks">
           <li><a href="index.html" class="active">Home</a></li>
@@ -257,5 +257,38 @@
     })();
   </script>
   <script src="assets/js/script.js"></script>
+  <script>
+  function toggleGabMenu(e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    var btn = document.getElementById('mobileMenuBtn');
+    var nav = document.getElementById('navLinks');
+    if (!btn || !nav) return;
+    var isOpen = nav.classList.contains('open');
+    if (isOpen) {
+      nav.classList.remove('open');
+      nav.style.display = 'none';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = '☰';
+    } else {
+      nav.classList.add('open');
+      nav.style.display = 'flex';
+      btn.setAttribute('aria-expanded', 'true');
+      btn.textContent = '✕';
+    }
+  }
+  window.addEventListener('pageshow', function () {
+    var btn = document.getElementById('mobileMenuBtn');
+    var nav = document.getElementById('navLinks');
+    if (btn && nav) {
+      nav.classList.remove('open');
+      nav.style.display = '';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = '☰';
+    }
+  });
+</script>
 </body>
 </html>
